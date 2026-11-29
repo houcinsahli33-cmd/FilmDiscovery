@@ -12,14 +12,14 @@
   <link rel="apple-touch-icon" href="/assets/icon-192.png">
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
-<link rel="stylesheet" href="/home-v2.css"><script src="/home-v2.js" defer></script><link rel="stylesheet" href="/film-v2.css"><script src="/film-v2.js" defer></script><link rel="stylesheet" href="/details-v2.css"><script src="/details-v2.js" defer></script><link rel="stylesheet" href="/genres-v2.css"><script src="/genres-v2.js" defer></script></head>
+<link rel="stylesheet" href="/home-v2.css"><script src="/home-v2.js" defer></script><link rel="stylesheet" href="/film-v2.css"><script src="/film-v2.js" defer></script><link rel="stylesheet" href="/details-v2.css"><script src="/details-v2.js" defer></script><link rel="stylesheet" href="/genres-v2.css"><script src="/genres-v2.js" defer></script><link rel="stylesheet" href="/trends-v2.css"><script src="/trends-v2.js" defer></script></head>
 <body class="fd-home-active">
   <header class="fd-header" aria-label="Navigation principale">
   <button type="button" class="fd-brand" data-screen="home" aria-label="FilmDiscovery, accueil"><img src="/assets/home-v2/brand.png" alt=""><span>Film<span>Discovery</span></span></button>
   <nav class="fd-nav" aria-label="Rubriques">
     <button type="button" data-screen="home" aria-current="page"><img src="/assets/home-v2/home.png" alt=""><span>Accueil</span></button>
     <button type="button" data-screen="genres"><img src="/assets/home-v2/genres.png" alt=""><span>Catégories</span></button>
-    <button type="button" data-fd-soon="Tendances"><img src="/assets/home-v2/trends.png" alt=""><span>Tendances</span></button>
+    <button type="button" data-screen="trends"><img src="/assets/home-v2/trends.png" alt=""><span>Tendances</span></button>
     <button type="button" data-fd-soon="Favoris"><img src="/assets/home-v2/favorites.png" alt=""><span>Favoris</span></button>
   </nav>
   <div class="fd-tools"><button type="button" data-fd-soon="Recherche" aria-label="Recherche"><img src="/assets/home-v2/search.png" alt=""></button><button type="button" id="fd-about"><img src="/assets/home-v2/about.png" alt=""><span>À propos</span></button></div>
@@ -106,7 +106,23 @@
 
 
     <p id="status" role="status" aria-live="polite" hidden></p>
-  </main>
+  <section id="trends" class="screen fdt-screen" hidden aria-label="Tendances">
+ <div class="fdt-layout">
+  <div class="fdt-hero"><div><h1>Tendances <img src="/assets/trends-v2/chart.webp" alt=""></h1><p>Découvrez les films les plus populaires du moment</p></div></div>
+  <div class="fdt-toolbar"><div class="fdt-filters" role="group" aria-label="Filtres des tendances">
+   <button type="button" data-fdt-group="all" aria-pressed="true"><img src="/assets/home-v2/trends.png" alt="">Tous</button>
+   <button type="button" data-fdt-group="movies" aria-pressed="false"><img src="/assets/home-v2/films.png" alt="">Films</button>
+   <button type="button" data-fdt-group="series" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="m8 2 4 4 4-4M8 22h8"/></svg>Séries</button>
+   <button type="button" data-fdt-group="fresh" aria-pressed="false"><img src="/assets/home-v2/favorites.png" alt="">Nouveautés</button>
+   <button type="button" data-fdt-group="popular" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 3h8v7a4 4 0 0 1-8 0zM8 5H3v3a5 5 0 0 0 5 5m8-8h5v3a5 5 0 0 1-5 5M12 14v6m-5 1h10"/></svg>Populaires</button>
+   <button type="button" data-fdt-group="week" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v5m10-5v5M3 10h18"/></svg>Cette semaine</button>
+  </div><label class="fdt-sort">Trier par : <select id="fdt-sort"><option value="popularity">Popularité</option><option value="rating">Note</option><option value="recent">Date récente</option></select></label></div>
+  <div id="fdt-results" class="fdt-results" aria-busy="false"><p id="fdt-message" role="status" hidden></p><button id="fdt-retry" type="button" hidden>Réessayer</button><div id="fdt-grid" class="fdt-grid"></div></div>
+  <div class="fdt-footer"><span id="fdt-count" aria-live="polite">0 titres affichés</span><nav id="fdt-pages" aria-label="Pagination"></nav></div>
+ </div>
+</section>
+
+</main>
 
   <footer class="footer-note">
     <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDB — The Movie Database</a><br>

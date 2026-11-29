@@ -130,3 +130,20 @@ document.querySelector('.about-btn')?.addEventListener('click', () => {
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('/service-worker.js').catch(() => {});
 }
+/* FilmDiscovery Trends: use the existing movie renderer and return to trends. */
+(()=>{
+ let fromTrends=false;
+ window.addEventListener('fd-film-data',()=>{fromTrends=false;});
+ window.fdOpenTrend=function(m){
+  if(!m||typeof m.title!=='string')return;
+  if(controller){controller.abort();controller=null;setBusy(false);}
+  genre=Array.isArray(m.genre_ids)?(m.genre_ids.find(id=>genres.some(g=>g[1]===id))||null):null;
+  display(m);
+  fromTrends=true;
+  nav('details');
+ };
+ document.addEventListener('click',e=>{
+  const button=e.target.closest('#details [data-screen="films"]');
+  if(button&&fromTrends){e.preventDefault();e.stopImmediatePropagation();fromTrends=false;nav('trends');}
+ },true);
+})();
