@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="/assets/icon-192.png">
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
-<link rel="stylesheet" href="/home-v2.css"><script src="/home-v2.js" defer></script><link rel="stylesheet" href="/film-v2.css"><script src="/film-v2.js" defer></script><link rel="stylesheet" href="/details-v2.css"><script src="/details-v2.js" defer></script><link rel="stylesheet" href="/genres-v2.css"><script src="/genres-v2.js" defer></script><link rel="stylesheet" href="/trends-v2.css"><script src="/trends-v2.js" defer></script></head>
+<link rel="stylesheet" href="/home-v2.css"><script src="/home-v2.js" defer></script><link rel="stylesheet" href="/film-v2.css"><script src="/film-v2.js" defer></script><link rel="stylesheet" href="/details-v2.css"><script src="/details-v2.js" defer></script><link rel="stylesheet" href="/genres-v2.css"><script src="/genres-v2.js" defer></script><link rel="stylesheet" href="/trends-v2.css"><script src="/trends-v2.js" defer></script><link rel="stylesheet" href="/favorites-v2.css"><script src="/favorites-v2.js" defer></script></head>
 <body class="fd-home-active">
   <header class="fd-header" aria-label="Navigation principale">
   <button type="button" class="fd-brand" data-screen="home" aria-label="FilmDiscovery, accueil"><img src="/assets/home-v2/brand.png" alt=""><span>Film<span>Discovery</span></span></button>
@@ -20,7 +20,7 @@
     <button type="button" data-screen="home" aria-current="page"><img src="/assets/home-v2/home.png" alt=""><span>Accueil</span></button>
     <button type="button" data-screen="genres"><img src="/assets/home-v2/genres.png" alt=""><span>Catégories</span></button>
     <button type="button" data-screen="trends"><img src="/assets/home-v2/trends.png" alt=""><span>Tendances</span></button>
-    <button type="button" data-fd-soon="Favoris"><img src="/assets/home-v2/favorites.png" alt=""><span>Favoris</span></button>
+    <button type="button" data-screen="favorites"><img src="/assets/home-v2/favorites.png" alt=""><span>Favoris</span></button>
   </nav>
   <div class="fd-tools"><button type="button" data-fd-soon="Recherche" aria-label="Recherche"><img src="/assets/home-v2/search.png" alt=""></button><button type="button" id="fd-about"><img src="/assets/home-v2/about.png" alt=""><span>À propos</span></button></div>
 </header>
@@ -119,6 +119,19 @@
   </div><label class="fdt-sort">Trier par : <select id="fdt-sort"><option value="popularity">Popularité</option><option value="rating">Note</option><option value="recent">Date récente</option></select></label></div>
   <div id="fdt-results" class="fdt-results" aria-busy="false"><p id="fdt-message" role="status" hidden></p><button id="fdt-retry" type="button" hidden>Réessayer</button><div id="fdt-grid" class="fdt-grid"></div></div>
   <div class="fdt-footer"><span id="fdt-count" aria-live="polite">0 titres affichés</span><nav id="fdt-pages" aria-label="Pagination"></nav></div>
+ </div>
+</section>
+
+<section id="favorites" class="screen fdf-screen" hidden aria-label="Favoris">
+ <div class="fdf-layout">
+  <div class="fdf-hero"><div><h1>Favoris <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg></h1><p>Vos films et séries enregistrés</p></div></div>
+  <div class="fdf-toolbar"><div class="fdf-filters" role="group" aria-label="Filtrer les favoris">
+   <button type="button" data-fdf-filter="all" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>Tous (<span id="fdf-all">0</span>)</button>
+   <button type="button" data-fdf-filter="movie" aria-pressed="false"><img src="/assets/home-v2/films.png" alt="">Films (<span id="fdf-movies">0</span>)</button>
+   <button type="button" data-fdf-filter="tv" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="m8 2 4 4 4-4M8 22h8"/></svg>Séries (<span id="fdf-series">0</span>)</button>
+  </div><label class="fdf-sort" for="fdf-sort">Trier par : <select id="fdf-sort"><option value="recent">Date d’ajout (récent)</option><option value="old">Date d’ajout (ancien)</option><option value="rating">Note</option><option value="title">Titre A–Z</option></select></label></div>
+  <div class="fdf-results"><div id="fdf-grid" class="fdf-grid"></div><div id="fdf-empty" class="fdf-empty" hidden><span aria-hidden="true">♡</span><h2>Aucun favori</h2><p>Enregistrez les titres qui vous plaisent depuis Tendances.</p><button type="button" data-screen="trends">Explorer les tendances</button></div><p id="fdf-error" role="status" hidden></p></div>
+  <div class="fdf-footer"><span id="fdf-count" aria-live="polite">0 favori enregistré</span><nav id="fdf-pages" aria-label="Pages des favoris" hidden></nav></div>
  </div>
 </section>
 
