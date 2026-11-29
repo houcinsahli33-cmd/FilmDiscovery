@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="/assets/icon-192.png">
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
-<link rel="stylesheet" href="/home-v2.css"><script src="/home-v2.js" defer></script><link rel="stylesheet" href="/film-v2.css"><script src="/film-v2.js" defer></script><link rel="stylesheet" href="/details-v2.css"><script src="/details-v2.js" defer></script><link rel="stylesheet" href="/genres-v2.css"><script src="/genres-v2.js" defer></script><link rel="stylesheet" href="/trends-v2.css"><script src="/trends-v2.js" defer></script><link rel="stylesheet" href="/favorites-v2.css"><script src="/favorites-v2.js" defer></script><link rel="stylesheet" href="/search-v2.css"><script src="/search-v2.js" defer></script><link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png?v=2"></head>
+<link rel="stylesheet" href="/home-v2.css"><script src="/home-v2.js" defer></script><link rel="stylesheet" href="/film-v2.css"><script src="/film-v2.js" defer></script><link rel="stylesheet" href="/details-v2.css"><script src="/details-v2.js" defer></script><link rel="stylesheet" href="/genres-v2.css"><script src="/genres-v2.js" defer></script><link rel="stylesheet" href="/trends-v2.css"><script src="/trends-v2.js" defer></script><link rel="stylesheet" href="/favorites-v2.css"><script src="/favorites-v2.js" defer></script><link rel="stylesheet" href="/search-v2.css"><script src="/search-v2.js" defer></script><link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png?v=2"><link rel="stylesheet" href="/about-v3.css"></head>
 <body class="fd-home-active">
   <header class="fd-header" aria-label="Navigation principale">
   <button type="button" class="fd-brand" data-screen="home" aria-label="FilmDiscovery, accueil"><img src="/assets/home-v2/brand.png" alt=""><span>Film<span>Discovery</span></span></button>
@@ -152,7 +152,22 @@
     <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDB — The Movie Database</a><br>
     This product uses the TMDB API but is not endorsed or certified by TMDB.
   </footer>
-<dialog id="fd-about-v2" aria-labelledby="fd-about-title"><div class="fda-heading"><img src="/assets/home-v2/about.png" alt=""><h2 id="fd-about-title">À propos de FilmDiscovery</h2><button type="button" id="fda-x" aria-label="Fermer">×</button></div><p>Découvrez des films et des séries selon vos envies. Explorez les catégories, suivez les tendances et retrouvez vos favoris.</p><div class="fda-credit"><a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">The Movie Database (TMDB) ↗</a><p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p></div><form method="dialog"><button>Fermer</button></form></dialog>
+<dialog id="fd-about-v2" class="fd-about-v3" aria-labelledby="fd-about-title">
+  <div class="fdab-head"><div class="fdab-brand"><img src="/assets/home-v2/brand.png" alt=""><span>Film<span>Discovery</span></span></div><h2 id="fd-about-title">À propos</h2><button id="fda-x" type="button" aria-label="Fermer" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <div class="fdab-banner" aria-hidden="true"></div>
+  <div class="fdab-body">
+    <h3>Découvrez <span>FilmDiscovery</span></h3>
+    <p class="fdab-intro">FilmDiscovery est une application web qui vous permet de découvrir des films et des séries selon vos envies. Explorez les catégories, suivez les tendances, recherchez facilement un titre et retrouvez vos favoris, le tout dans une interface moderne et intuitive.</p>
+    <div class="fdab-features">
+      <div><img src="/assets/home-v2/search.png" alt=""><strong>Recherche rapide</strong><small>Films, séries, acteurs</small></div>
+      <div><img src="/assets/home-v2/genres.png" alt=""><strong>Catégories variées</strong><small>Tous les genres</small></div>
+      <div><img src="/assets/home-v2/trends.png" alt=""><strong>Tendances</strong><small>Les plus populaires</small></div>
+      <div><img src="/assets/home-v2/favorites.png" alt=""><strong>Favoris</strong><small>Vos listes personnelles</small></div>
+    </div>
+    <div class="fdab-credit"><a class="fdab-tmdb-mark" href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer"><img src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_square_2-d537fb228cf3ded904ef09b136fe3fec72548ebc1fea3fbbd1ad9e36364db38b.svg" alt="TMDB"><small>The Movie Database</small></a><div><a class="fdab-source" href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">The Movie Database (TMDB) <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h6v6M19 5l-9 9M10 5H5v14h14v-5"/></svg></a><p>Cette application utilise l’API de TMDB pour récupérer les informations sur les films, les séries, les acteurs et les images.</p><p class="fdab-disclaimer" lang="en">This product uses the TMDB API but is not endorsed or certified by TMDB.</p></div></div>
+    <form method="dialog" class="fdab-foot"><span><img src="/assets/home-v2/about.png" alt="">Version : 1.0.0</span><button type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg> Fermer</button></form>
+  </div>
+</dialog>
 
 </body>
 </html>
