@@ -12,79 +12,34 @@
   <link rel="apple-touch-icon" href="/assets/icon-192.png">
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
-</head>
-<body>
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-mark">FD</div>
-      <div class="brand-name">FilmDiscovery</div>
-    </div>
+<link rel="stylesheet" href="/home-v2.css"><script src="/home-v2.js" defer></script></head>
+<body class="fd-home-active">
+  <header class="fd-header" aria-label="Navigation principale">
+  <button type="button" class="fd-brand" data-screen="home" aria-label="FilmDiscovery, accueil"><img src="/assets/home-v2/brand.png" alt=""><span>Film<span>Discovery</span></span></button>
+  <nav class="fd-nav" aria-label="Rubriques">
+    <button type="button" data-screen="home" aria-current="page"><img src="/assets/home-v2/home.png" alt=""><span>Accueil</span></button>
+    <button type="button" data-screen="genres"><img src="/assets/home-v2/genres.png" alt=""><span>Catégories</span></button>
+    <button type="button" data-fd-soon="Tendances"><img src="/assets/home-v2/trends.png" alt=""><span>Tendances</span></button>
+    <button type="button" data-fd-soon="Favoris"><img src="/assets/home-v2/favorites.png" alt=""><span>Favoris</span></button>
+  </nav>
+  <div class="fd-tools"><button type="button" data-fd-soon="Recherche" aria-label="Recherche"><img src="/assets/home-v2/search.png" alt=""></button><button type="button" id="fd-about"><img src="/assets/home-v2/about.png" alt=""><span>À propos</span></button></div>
+</header>
 
-    <nav class="topnav">
-      <button class="nav-pill active" data-screen="home">Accueil</button>
-      <button class="nav-link" data-screen="genres">Catégories</button>
-      <button class="nav-link nav-disabled" type="button">Tendances</button>
-      <button class="nav-link nav-disabled" type="button">Favoris</button>
-    </nav>
-
-    <button class="about-btn" type="button">À propos</button>
-  </header>
 
   <main>
     <!-- ACCUEIL -->
-    <section id="home" class="screen home-screen">
-      <div class="home-hero">
-        <div class="hero-left">
-          <div class="fd-circle">FD</div>
+    <section id="home" class="screen fd-home" aria-label="Accueil FilmDiscovery">
+  <div class="fd-art" aria-hidden="true"></div><div class="fd-art-left" aria-hidden="true"></div><div class="fd-wave" aria-hidden="true"></div>
+  <div class="fd-hero-copy">
+    <img class="fd-hero-logo" src="/assets/home-v2/fd-logo.webp" alt="Logo FD">
+    <h1 class="fd-title">Film<span>Discovery</span></h1>
+    <p class="fd-subtitle">Découvrez un film selon vos envies</p>
+    <button type="button" id="go" class="fd-explore"><img src="/assets/home-v2/play.png" alt=""><span>Explorer les films</span><img src="/assets/home-v2/arrow.png" alt=""></button>
+    <div class="fd-features"><div><img src="/assets/home-v2/films.png" alt=""><span>Des milliers de films</span></div><div><img src="/assets/home-v2/layers.png" alt=""><span>Par catégories</span></div><div><img src="/assets/home-v2/bolt.png" alt=""><span>Toujours à jour</span></div></div>
+  </div>
+  <a class="fd-credit" href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer"><span>Propulsé par</span><strong>TMDB <i aria-hidden="true"></i></strong><span class="fd-credit-separator" aria-hidden="true"></span><span>The Movie Database</span></a>
+</section>
 
-          <h1 class="hero-title">FilmDiscovery</h1>
-          <p class="hero-subtitle">Découvrez un film selon vos envies</p>
-
-          <button id="go" class="hero-cta">
-            <span class="cta-play">▶</span>
-            <span>Explorer les films</span>
-            <span class="cta-arrow">→</span>
-          </button>
-
-          <div class="hero-features">
-            <div class="feature-item">
-              <div class="feature-icon">🎬</div>
-              <div class="feature-text">Des milliers de films</div>
-            </div>
-            <div class="feature-item">
-              <div class="feature-icon">🗂</div>
-              <div class="feature-text">Par catégories</div>
-            </div>
-            <div class="feature-item">
-              <div class="feature-icon">⚡</div>
-              <div class="feature-text">Toujours à jour</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="hero-right">
-          <div class="poster-stack">
-            <div class="poster-card poster-card-1"></div>
-            <div class="poster-card poster-card-2"></div>
-            <div class="poster-card poster-card-3"></div>
-            <div class="poster-card poster-card-4"></div>
-            <div class="poster-card poster-card-5"></div>
-          </div>
-
-          <div class="cinema-deco">
-            <div class="popcorn"></div>
-            <div class="film-reel"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="tmdb-strip">
-        <span>Propulsé par</span>
-        <strong>TMDB</strong>
-        <span>|</span>
-        <span>The Movie Database</span>
-      </div>
-    </section>
 
     <!-- GENRES -->
     <section id="genres" class="screen" hidden>
