@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="/assets/icon-192.png">
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
-<link rel="stylesheet" href="/home-v2.css"><script src="/home-v2.js" defer></script></head>
+<link rel="stylesheet" href="/home-v2.css"><script src="/home-v2.js" defer></script><link rel="stylesheet" href="/film-v2.css"><script src="/film-v2.js" defer></script></head>
 <body class="fd-home-active">
   <header class="fd-header" aria-label="Navigation principale">
   <button type="button" class="fd-brand" data-screen="home" aria-label="FilmDiscovery, accueil"><img src="/assets/home-v2/brand.png" alt=""><span>Film<span>Discovery</span></span></button>
@@ -51,23 +51,32 @@
     </section>
 
     <!-- FILMS -->
-    <section id="films" class="screen" hidden>
-      <h1 id="film-title"></h1>
-      <img id="film-poster" class="poster" alt="Affiche du film" hidden>
-      <p id="film-no-poster" hidden>Affiche indisponible</p>
-
-      <button id="details-button">DÉTAILS</button>
-
-      <div class="actions">
-        <button id="another">AUTRE</button>
-        <a id="film-google" class="button" target="_blank" rel="noopener noreferrer">GOOGLE</a>
+    <section id="films" class="screen fd-film" hidden aria-label="Découverte de films">
+  <div class="fd-film-art" aria-hidden="true"></div><div class="fd-film-ribbon" aria-hidden="true"></div><div class="fd-film-decor" aria-hidden="true"></div>
+  <div class="fd-film-layout">
+    <div class="fd-film-poster-frame"><img id="film-poster" class="poster" alt="Affiche du film" hidden><p id="film-no-poster" hidden>Affiche indisponible</p></div>
+    <div class="fd-film-content">
+      <article class="fd-film-card">
+        <h1 id="film-title"></h1>
+        <div class="fd-film-meta" aria-label="Informations du film">
+          <span class="fd-film-chip" id="fd-film-genre-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v5m10-5v5M3 10h18m-14 4h3m4 0h3m-10 3h3"/></svg><span id="fd-film-genre"></span></span>
+          <span class="fd-film-chip" id="fd-film-year-chip" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v5m10-5v5M3 10h18m-14 4h3m4 0h3"/></svg><span id="fd-film-year"></span></span>
+          <span class="fd-film-chip" id="fd-film-runtime-chip" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span id="fd-film-runtime"></span></span>
+        </div>
+        <div class="fd-film-synopsis"><h2>Synopsis</h2><p id="fd-film-summary"></p></div>
+        <div class="fd-film-language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20M4 6h16M4 18h16"/></svg><strong>Langue :</strong><span id="fd-film-language" class="fd-film-chip"></span></div>
+      </article>
+      <div class="fd-film-actions">
+        <button id="details-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 11h8m-8 4h8m-8 3h5"/></svg><span>DÉTAILS</span></button>
+        <button id="another" type="button"><img src="/assets/home-v2/layers.png" alt=""><span>AUTRE</span></button>
+        <a id="film-google" class="button" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3h8v8m0-8L10 14m0-9H4v15h15v-6"/></svg><span>GOOGLE</span></a>
+        <button data-screen="genres" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13 13 3h8v8L11 21z"/><circle cx="17" cy="7" r="1"/></svg><span>GENRES</span></button>
+        <button data-screen="home" type="button"><img src="/assets/home-v2/home.png" alt=""><span>HOME</span></button>
       </div>
+    </div>
+  </div>
+</section>
 
-      <div class="actions">
-        <button data-screen="genres">GENRES</button>
-        <button data-screen="home">HOME</button>
-      </div>
-    </section>
 
     <!-- DETAILS -->
     <section id="details" class="screen" hidden>

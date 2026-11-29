@@ -10,6 +10,9 @@ export default async function handler(req,res){
  try{
  const first=await get(1);const pages=Math.min(500,Math.max(1,Number(first.total_pages)||1));const page=1+Math.floor(Math.random()*pages);const picked=page===1?first:await get(page);const candidates=[...(picked.results||[]),...(page===1?[]:first.results||[])];const different=candidates.filter(m=>m.id!==exclude);const pool=different.length?different:candidates;
  if(!pool.length)return res.status(404).json({error:'Aucun film trouvé pour cette catégorie.'});
- const m=pool[Math.floor(Math.random()*pool.length)];return res.status(200).json({id:m.id,title:m.title,poster_path:m.poster_path,overview:m.overview,original_language:m.original_language});
+ const m=pool[Math.floor(Math.random()*pool.length)];let runtime=null;
+ try{const detailsUrl=new URL('https://api.themoviedb.org/3/movie/'+encodeURIComponent(String(m.id)));detailsUrl.search=new URLSearchParams({api_key:key});const detailsResponse=await fetch(detailsUrl,{signal:AbortSignal.timeout(3000)});if(detailsResponse.ok){const d=await detailsResponse.json();if(Number.isInteger(d.runtime)&&d.runtime>0)runtime=d.runtime;}}catch{}
+ return res.status(200).json({id:m.id,title:m.title,poster_path:m.poster_path,overview:m.overview,original_language:m.original_language,release_date:m.release_date||null,runtime});
+
  }catch{return res.status(502).json({error:'TMDB indisponible ou clé API invalide. Réessayez.'});}
 }

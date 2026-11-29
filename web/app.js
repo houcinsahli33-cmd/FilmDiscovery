@@ -68,6 +68,7 @@ function display(m){
   $('detail-google').href = link;
 
   show('films');
+  window.dispatchEvent(new CustomEvent('fd-film-data',{detail:{movie:m,genre:genre}}));
 }
 
 async function load(id){
