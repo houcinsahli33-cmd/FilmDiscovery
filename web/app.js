@@ -139,7 +139,7 @@ if('serviceWorker' in navigator){
   if(controller){controller.abort();controller=null;setBusy(false);}
   genre=Array.isArray(m.genre_ids)?(m.genre_ids.find(id=>genres.some(g=>g[1]===id))||null):null;
   display(m);
-  fromTrends=true;returnScreen=source==="favorites"?"favorites":"trends";
+  fromTrends=true;returnScreen=["favorites","search"].includes(source)?source:"trends";
   nav('details');
  };
  document.addEventListener('click',e=>{

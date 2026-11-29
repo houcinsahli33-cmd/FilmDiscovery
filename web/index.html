@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="/assets/icon-192.png">
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
-<link rel="stylesheet" href="/home-v2.css"><script src="/home-v2.js" defer></script><link rel="stylesheet" href="/film-v2.css"><script src="/film-v2.js" defer></script><link rel="stylesheet" href="/details-v2.css"><script src="/details-v2.js" defer></script><link rel="stylesheet" href="/genres-v2.css"><script src="/genres-v2.js" defer></script><link rel="stylesheet" href="/trends-v2.css"><script src="/trends-v2.js" defer></script><link rel="stylesheet" href="/favorites-v2.css"><script src="/favorites-v2.js" defer></script></head>
+<link rel="stylesheet" href="/home-v2.css"><script src="/home-v2.js" defer></script><link rel="stylesheet" href="/film-v2.css"><script src="/film-v2.js" defer></script><link rel="stylesheet" href="/details-v2.css"><script src="/details-v2.js" defer></script><link rel="stylesheet" href="/genres-v2.css"><script src="/genres-v2.js" defer></script><link rel="stylesheet" href="/trends-v2.css"><script src="/trends-v2.js" defer></script><link rel="stylesheet" href="/favorites-v2.css"><script src="/favorites-v2.js" defer></script><link rel="stylesheet" href="/search-v2.css"><script src="/search-v2.js" defer></script></head>
 <body class="fd-home-active">
   <header class="fd-header" aria-label="Navigation principale">
   <button type="button" class="fd-brand" data-screen="home" aria-label="FilmDiscovery, accueil"><img src="/assets/home-v2/brand.png" alt=""><span>Film<span>Discovery</span></span></button>
@@ -22,7 +22,7 @@
     <button type="button" data-screen="trends"><img src="/assets/home-v2/trends.png" alt=""><span>Tendances</span></button>
     <button type="button" data-screen="favorites"><img src="/assets/home-v2/favorites.png" alt=""><span>Favoris</span></button>
   </nav>
-  <div class="fd-tools"><button type="button" data-fd-soon="Recherche" aria-label="Recherche"><img src="/assets/home-v2/search.png" alt=""></button><button type="button" id="fd-about"><img src="/assets/home-v2/about.png" alt=""><span>À propos</span></button></div>
+  <div class="fd-tools"><button type="button" data-screen="search" aria-label="Recherche"><img src="/assets/home-v2/search.png" alt=""></button><button type="button" id="fd-about"><img src="/assets/home-v2/about.png" alt=""><span>À propos</span></button></div>
 </header>
 
 
@@ -135,11 +135,24 @@
  </div>
 </section>
 
+<section id="search" class="screen fds-screen" hidden aria-label="Recherche">
+ <div class="fds-layout">
+  <div class="fds-hero"><div><h1>Recherche <span>de films et séries</span></h1><p>Trouvez rapidement un film, une série ou les titres associés à un acteur</p></div></div>
+  <form id="fds-form" class="fds-form" role="search"><label class="fds-query"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="fds-q" type="search" maxlength="100" placeholder="Rechercher un film, une série, un acteur…" aria-label="Rechercher un titre ou un acteur" required></label><button type="submit">Rechercher</button></form>
+  <div class="fds-filters"><strong>Filtres</strong><div class="fds-types" role="group" aria-label="Type"><button type="button" data-fds-type="all" aria-pressed="true">Tous</button><button type="button" data-fds-type="movie" aria-pressed="false">Films</button><button type="button" data-fds-type="tv" aria-pressed="false">Séries</button></div><label>Genre<select id="fds-genre"><option value="">Tous les genres</option></select></label><label>Année<select id="fds-year"><option value="">Toutes les années</option></select></label><label>Note minimale<select id="fds-rating"><option value="0">Toutes les notes</option><option value="5">5 / 10</option><option value="6">6 / 10</option><option value="7">7 / 10</option><option value="8">8 / 10</option><option value="9">9 / 10</option></select></label><button type="button" id="fds-reset">Réinitialiser</button></div>
+  <div class="fds-resultsbar"><h2>Résultats de recherche <span id="fds-count">0 résultat</span></h2><div><label>Trier par : <select id="fds-sort"><option value="relevance">Pertinence</option><option value="rating">Note</option><option value="recent">Date récente</option><option value="popularity">Popularité</option><option value="title">Titre A–Z</option></select></label><button type="button" id="fds-view" aria-pressed="false" aria-label="Basculer en liste">▦</button></div></div>
+  <div class="fds-results" id="fds-results"><div id="fds-grid" class="fds-grid"></div><div id="fds-message" class="fds-message" role="status">Saisissez un titre ou le nom d’un acteur pour commencer.</div><button type="button" id="fds-retry" hidden>Réessayer</button></div>
+  <div class="fds-bottom"><span id="fds-limit" aria-live="polite"></span><nav id="fds-pages" aria-label="Pages de recherche"></nav></div>
+ </div>
+</section>
+
 </main>
 
   <footer class="footer-note">
     <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDB — The Movie Database</a><br>
     This product uses the TMDB API but is not endorsed or certified by TMDB.
   </footer>
+<dialog id="fd-about-v2" aria-labelledby="fd-about-title"><div class="fda-heading"><img src="/assets/home-v2/about.png" alt=""><h2 id="fd-about-title">À propos de FilmDiscovery</h2><button type="button" id="fda-x" aria-label="Fermer">×</button></div><p>Découvrez des films et des séries selon vos envies. Explorez les catégories, suivez les tendances et retrouvez vos favoris.</p><div class="fda-credit"><a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">The Movie Database (TMDB) ↗</a><p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p></div><form method="dialog"><button>Fermer</button></form></dialog>
+
 </body>
 </html>
