@@ -1,0 +1,34 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Protection supplementaire
+**/build/
+.gradle/
+.idea/
+*.iml
+local.properties
+*.jks
+*.keystore
+*.apk
+*.aab
+.env
+.env.*
+secrets.properties
+keystore.properties
+
+
+# Protection API TMDB
+/app/src/main/java/com/exemple/filmdiscovery/Credentials.kt
