@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="/assets/icon-192.png">
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
-<link rel="stylesheet" href="/home-v2.css"><script src="/home-v2.js" defer></script><link rel="stylesheet" href="/film-v2.css"><script src="/film-v2.js" defer></script></head>
+<link rel="stylesheet" href="/home-v2.css"><script src="/home-v2.js" defer></script><link rel="stylesheet" href="/film-v2.css"><script src="/film-v2.js" defer></script><link rel="stylesheet" href="/details-v2.css"><script src="/details-v2.js" defer></script></head>
 <body class="fd-home-active">
   <header class="fd-header" aria-label="Navigation principale">
   <button type="button" class="fd-brand" data-screen="home" aria-label="FilmDiscovery, accueil"><img src="/assets/home-v2/brand.png" alt=""><span>Film<span>Discovery</span></span></button>
@@ -79,20 +79,32 @@
 
 
     <!-- DETAILS -->
-    <section id="details" class="screen" hidden>
+    <section id="details" class="screen fd-details" hidden aria-label="Détails du film">
+  <div class="fd-details-art" aria-hidden="true"></div><div class="fd-details-wave" aria-hidden="true"></div>
+  <div class="fd-details-layout">
+    <div class="fd-details-left">
+      <div class="fd-details-poster"><img id="detail-poster" alt="Affiche du film" hidden><span id="fd-detail-no-poster" hidden>Affiche indisponible</span></div>
+      <button data-screen="films" class="fd-details-back" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> RETOUR</button>
+    </div>
+    <article class="fd-details-info">
       <h1 id="detail-title"></h1>
-      <img id="detail-poster" class="detail-poster" alt="Affiche du film" hidden>
-      <p id="overview"></p>
-      <p>Langue <strong id="language"></strong></p>
-
-      <div class="actions">
-        <button data-screen="home">HOME</button>
-        <button data-screen="genres">GENRES</button>
-        <a id="detail-google" class="button" target="_blank" rel="noopener noreferrer">GOOGLE</a>
+      <div class="fd-details-meta">
+        <span id="fd-detail-genre-chip" class="fd-details-chip" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18v12H3zM3 9l-1-5 18-3 1 5zM7 3l4 4m4-5 4 4"/></svg><span id="fd-detail-genre"></span></span>
+        <span id="fd-detail-year-chip" class="fd-details-chip" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v5m10-5v5M3 10h18"/></svg><span id="fd-detail-year"></span></span>
+        <span id="fd-detail-runtime-chip" class="fd-details-chip" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span id="fd-detail-runtime"></span></span>
+        <span id="fd-detail-code" class="fd-details-code" hidden></span>
       </div>
+      <div class="fd-details-synopsis"><h2>Synopsis</h2><p id="overview" tabindex="0"></p></div>
+      <div class="fd-details-language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20M4 6h16M4 18h16"/></svg><strong>Langue originale :</strong> <span id="language"></span></div>
+      <div class="fd-details-actions">
+        <button data-screen="home" type="button"><img src="/assets/home-v2/home.png" alt=""> HOME</button>
+        <button data-screen="genres" type="button"><img src="/assets/home-v2/layers.png" alt=""> GENRES</button>
+        <a id="detail-google" class="button" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" stroke="none" d="M21.6 12.2c0-.7-.1-1.4-.2-2.1H12v4h5.4a4.6 4.6 0 0 1-2 3v2.6h3.3c1.9-1.8 2.9-4.4 2.9-7.5z"/><path fill="#34A853" stroke="none" d="M12 22c2.7 0 5-.9 6.7-2.4l-3.3-2.6a6 6 0 0 1-9-3.2H3v2.7A10 10 0 0 0 12 22z"/><path fill="#FBBC05" stroke="none" d="M6.4 13.8a6 6 0 0 1 0-3.6V7.5H3a10 10 0 0 0 0 9z"/><path fill="#EA4335" stroke="none" d="M12 6c1.5 0 2.8.5 3.9 1.5l2.9-2.9A10 10 0 0 0 3 7.5l3.4 2.7A6 6 0 0 1 12 6z"/></svg> GOOGLE</a>
+      </div>
+    </article>
+  </div>
+</section>
 
-      <button data-screen="films" class="back">RETOUR</button>
-    </section>
 
     <p id="status" role="status" aria-live="polite" hidden></p>
   </main>
