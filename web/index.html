@@ -1,8 +1,141 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#004AAD"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>FilmDiscovery</title><link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/assets/icon-192.png"><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
-<body><header>FilmDiscovery</header><main>
-<section id="home" class="screen home"><img class="hero" src="/assets/filmdiscovery.png" alt="FilmDiscovery"><button id="go" class="dark">GO</button></section>
-<section id="genres" class="screen" hidden><h1>Choisissez une catégorie</h1><div id="genre-list" class="genres"></div><div class="actions"><button data-screen="home">HOME</button></div></section>
-<section id="films" class="screen" hidden><h1 id="film-title"></h1><img id="film-poster" class="poster" alt="Affiche du film" hidden><p id="film-no-poster" hidden>Affiche indisponible</p><button id="details-button">DÉTAILS</button><div class="actions"><button id="another">AUTRE</button><a id="film-google" class="button" target="_blank" rel="noopener noreferrer">GOOGLE</a></div><div class="actions"><button data-screen="genres">GENRES</button><button data-screen="home">HOME</button></div></section>
-<section id="details" class="screen" hidden><h1 id="detail-title"></h1><img id="detail-poster" class="detail-poster" alt="Affiche du film" hidden><p id="overview"></p><p>Langue <strong id="language"></strong></p><div class="actions"><button data-screen="home">HOME</button><button data-screen="genres">GENRES</button><a id="detail-google" class="button" target="_blank" rel="noopener noreferrer">GOOGLE</a></div><button data-screen="films" class="back">RETOUR</button></section>
-<p id="status" role="status" aria-live="polite" hidden></p></main><footer><a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDB — The Movie Database</a><br>This product uses the TMDB API but is not endorsed or certified by TMDB.</footer></body></html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#004AAD">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>FilmDiscovery</title>
+
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/assets/icon-192.png">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">FD</div>
+      <div class="brand-name">FilmDiscovery</div>
+    </div>
+
+    <nav class="topnav">
+      <button class="nav-pill active" data-screen="home">Accueil</button>
+      <button class="nav-link" data-screen="genres">Catégories</button>
+      <button class="nav-link nav-disabled" type="button">Tendances</button>
+      <button class="nav-link nav-disabled" type="button">Favoris</button>
+    </nav>
+
+    <button class="about-btn" type="button">À propos</button>
+  </header>
+
+  <main>
+    <!-- ACCUEIL -->
+    <section id="home" class="screen home-screen">
+      <div class="home-hero">
+        <div class="hero-left">
+          <div class="fd-circle">FD</div>
+
+          <h1 class="hero-title">FilmDiscovery</h1>
+          <p class="hero-subtitle">Découvrez un film selon vos envies</p>
+
+          <button id="go" class="hero-cta">
+            <span class="cta-play">▶</span>
+            <span>Explorer les films</span>
+            <span class="cta-arrow">→</span>
+          </button>
+
+          <div class="hero-features">
+            <div class="feature-item">
+              <div class="feature-icon">🎬</div>
+              <div class="feature-text">Des milliers de films</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">🗂</div>
+              <div class="feature-text">Par catégories</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">⚡</div>
+              <div class="feature-text">Toujours à jour</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="poster-stack">
+            <div class="poster-card poster-card-1"></div>
+            <div class="poster-card poster-card-2"></div>
+            <div class="poster-card poster-card-3"></div>
+            <div class="poster-card poster-card-4"></div>
+            <div class="poster-card poster-card-5"></div>
+          </div>
+
+          <div class="cinema-deco">
+            <div class="popcorn"></div>
+            <div class="film-reel"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tmdb-strip">
+        <span>Propulsé par</span>
+        <strong>TMDB</strong>
+        <span>|</span>
+        <span>The Movie Database</span>
+      </div>
+    </section>
+
+    <!-- GENRES -->
+    <section id="genres" class="screen" hidden>
+      <h1>Choisissez une catégorie</h1>
+      <div id="genre-list" class="genres"></div>
+      <div class="actions">
+        <button data-screen="home">HOME</button>
+      </div>
+    </section>
+
+    <!-- FILMS -->
+    <section id="films" class="screen" hidden>
+      <h1 id="film-title"></h1>
+      <img id="film-poster" class="poster" alt="Affiche du film" hidden>
+      <p id="film-no-poster" hidden>Affiche indisponible</p>
+
+      <button id="details-button">DÉTAILS</button>
+
+      <div class="actions">
+        <button id="another">AUTRE</button>
+        <a id="film-google" class="button" target="_blank" rel="noopener noreferrer">GOOGLE</a>
+      </div>
+
+      <div class="actions">
+        <button data-screen="genres">GENRES</button>
+        <button data-screen="home">HOME</button>
+      </div>
+    </section>
+
+    <!-- DETAILS -->
+    <section id="details" class="screen" hidden>
+      <h1 id="detail-title"></h1>
+      <img id="detail-poster" class="detail-poster" alt="Affiche du film" hidden>
+      <p id="overview"></p>
+      <p>Langue <strong id="language"></strong></p>
+
+      <div class="actions">
+        <button data-screen="home">HOME</button>
+        <button data-screen="genres">GENRES</button>
+        <a id="detail-google" class="button" target="_blank" rel="noopener noreferrer">GOOGLE</a>
+      </div>
+
+      <button data-screen="films" class="back">RETOUR</button>
+    </section>
+
+    <p id="status" role="status" aria-live="polite" hidden></p>
+  </main>
+
+  <footer class="footer-note">
+    <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDB — The Movie Database</a><br>
+    This product uses the TMDB API but is not endorsed or certified by TMDB.
+  </footer>
+</body>
+</html>
